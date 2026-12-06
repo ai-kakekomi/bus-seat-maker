@@ -339,10 +339,9 @@
     // 日ごとの注意が何件あるかだけ、ここでも知らせる（詳しくは各座席表の下）
     var total = 0;
     result.days.forEach(function (day, di) { total += dayNotes(day, di).items.length; });
-    if (total > 0) {
-      box.appendChild(el('p', 'help',
-        '気をつけたい点が' + total + '件あります。くわしくは、それぞれの座席表のすぐ下をご覧ください。'));
-    }
+    box.appendChild(el('p', 'help', total > 0
+      ? '気をつけたい点が' + total + '件あります。くわしくは、それぞれの座席表のすぐ下をご覧ください。'
+      : '✓ 気をつけたい点はありません。'));
 
     // 同姓のお知らせ（全体の話）
     var labels = S.resolveLabels(state.groups, { useRealName: state.useRealName });
@@ -450,13 +449,13 @@
   function dayNotesBox(day, dayIndex) {
     var notes = dayNotes(day, dayIndex);
     var fresh = notes.items.filter(function (i) { return i.level !== 'old'; });
-    if (notes.items.length === 0 && !notes.edited) return null;
-
     var ok = fresh.length === 0;
     var card = el('div', 'manual-check no-print' + (ok ? ' is-ok' : ''));
 
     var head;
-    if (!notes.edited) {
+    if (!notes.edited && notes.items.length === 0) {
+      head = '✓ この座席表について気をつけたい点はありません';
+    } else if (!notes.edited) {
       head = 'この座席表について気をつけたい点（' + fresh.length + '件）';
     } else if (ok && notes.items.length === 0) {
       head = 'この座席表を確認しました：問題は見つかりませんでした。';

@@ -277,7 +277,7 @@ pre.json { background: #f6f8fa; border: 1px solid var(--line); padding: 8px; fon
       if (out.total) badCases++;
       if (out.total || !onlyBad) {
         var card = el('button', 'card' + (out.total ? ' bad' : ''));
-        card.appendChild(el('div', 'n', out.total ? '違反 ' + out.total : '✓'));
+        card.appendChild(el('div', 'n', out.total ? '違反 ' + out.total : '✓ 違反なし'));
         card.appendChild(drawBus(out.res.layout, out.res.groups, out.res.days[0], { mini: true, violations: out.perDay[0] }));
         card.appendChild(el('div', 't', c.id));
         card.addEventListener('click', function () {
