@@ -498,12 +498,23 @@
       wrap.appendChild(cell);
     });
 
+    var AISLE_TRACK = 3; // 通路のすじ（左2席・通路・右2席の3番目）
     // 通路に「1列目」「2列目」…（阪急の座席表・封筒と同じ並び）。最後部列は通路がないので「後ろ」の表示に出す
     for (var r = 1; r < layout.lastRow; r++) {
       var no = el('div', 'aisle-no', r + '列目');
       no.style.gridRow = String(r);
-      no.style.gridColumn = '3';
+      no.style.gridColumn = String(AISLE_TRACK);
       wrap.appendChild(no);
+    }
+
+    // 2列以上にまたがり、通路もまたぐラベルは、1つの列の中に置く。
+    // 列の境目の真ん中に置くと、通路の「◯列目」（下寄せ）と重なるため。
+    // 最後部列にかかるときは、番号のない最後部列に置く
+    function labelRows(lb) {
+      var crossesAisle = lb.trackStart <= AISLE_TRACK && lb.trackEnd >= AISLE_TRACK;
+      if (!crossesAisle || lb.row1 === lb.row0) return lb.row0 + ' / ' + (lb.row1 + 1);
+      var r = lb.row1 === layout.lastRow ? layout.lastRow : lb.row0;
+      return r + ' / ' + (r + 1);
     }
 
     // グループを囲む枠（形の外周をなぞる）
@@ -533,7 +544,7 @@
       // 分かれた2つ目以降の断片には、そこにも印を出す
       if (b.isSplit && labelDone[b.groupId] && b.label) {
         var mark = el('div', 'blk-label-wrap is-split');
-        mark.style.gridRow = b.label.row0 + ' / ' + (b.label.row1 + 1);
+        mark.style.gridRow = labelRows(b.label);
         mark.style.gridColumn = b.label.trackStart + ' / ' + (b.label.trackEnd + 1);
         var l2 = labels[b.groupId];
         var tag2 = el('span', 'block-label is-split');
@@ -557,7 +568,7 @@
 
           var wrapL = el('div', 'blk-label-wrap' + (b.isSplit ? ' is-split' : '') +
             (narrow ? ' is-narrow' : ''));
-          wrapL.style.gridRow = b.label.row0 + ' / ' + (b.label.row1 + 1);
+          wrapL.style.gridRow = labelRows(b.label);
           wrapL.style.gridColumn = b.label.trackStart + ' / ' + (b.label.trackEnd + 1);
 
           var tag = el('span', 'block-label' + (b.isSplit ? ' is-split' : '') +
