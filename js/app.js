@@ -762,6 +762,30 @@
   }
 
   /**
+   * ランダムな見本（デバッグモードの大量テストと同じ作り方）。
+   * ツアー名に番号（シード）と条件を入れるので、気になった座席表は
+   * デバッグモード（debug.html）で同じ条件・同じ番号を流すと再現できます。
+   */
+  function randomData(hard) {
+    var G = window.BusSeatGen;
+    var spares = [0, 1, 2, 4, 8];
+    var seed = 1 + Math.floor(Math.random() * 99999);
+    var spare = spares[Math.floor(Math.random() * spares.length)];
+    var days = 1 + Math.floor(Math.random() * 3);
+    var layoutType = Math.random() < 0.25 ? '12x49' : '11x45';
+    var c = G.makeCase({
+      seed: seed, profile: hard ? '意地悪' : 'ふだん', spare: spare, days: days,
+      layoutType: layoutType, usable: S.buildLayout(layoutType).usableSeatCount
+    });
+    return {
+      tourName: 'ランダム見本 #' + seed + '（' + (hard ? '人数ばらばら' : 'よくある申し込み') +
+        '・空席' + spare + '・' + layoutType + '）',
+      busNo: '1号車', days: days, startDate: '', layoutType: layoutType,
+      useRealName: false, groups: c.groups
+    };
+  }
+
+  /**
    * 見本データ。
    *  spacious … 空席が多いとき（相席なし・ゆったり配置）
    *  full     … ほぼ満席のとき（相席あり・注意も出る、現場で起きやすい込み具合）
@@ -896,10 +920,11 @@
       if (this.files && this.files[0]) readFile(this.files[0]);
       this.value = '';
     });
-    [['load-sample', 'spacious'], ['load-sample-full', 'full']].forEach(function (pair) {
+    [['load-sample', 'spacious'], ['load-sample-full', 'full'],
+     ['load-random', 'random'], ['load-random-hard', 'random-hard']].forEach(function (pair) {
       $(pair[0]).addEventListener('click', function () {
         if (state.groups.length && !window.confirm('いまの入力を見本で置きかえます。よろしいですか？')) return;
-        applyData(sampleData(pair[1]));
+        applyData(/^random/.test(pair[1]) ? randomData(pair[1] === 'random-hard') : sampleData(pair[1]));
         syncFormFromState();
         changed();
       });

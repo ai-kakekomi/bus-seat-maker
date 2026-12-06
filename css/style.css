@@ -148,6 +148,15 @@ input[type="text"]:focus, input[type="number"]:focus, select:focus { outline: 2p
 /* 削除は、押し間違えないよう控えめな見た目に（文字で「削除」と明示） */
 .btn-delete { color: var(--error); border-color: #e0bdb9; background: #fff; }
 .btn-delete:hover { background: var(--error-bg); }
+/* いちばん上の「見本を入れて動きを試す」 */
+.toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: .9rem 0 1rem; padding: .7rem .9rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.toolbar-label { font-weight: 700; color: var(--fg-muted); margin-right: .2rem; }
+.btn-demo { background: var(--warn-bg); border-color: #d8b878; padding: .4rem .9rem; }
+.btn-demo:hover { background: #ffeac2; }
 .inline-btn { display: inline-block; text-decoration: none; }
 
 .toggle-line {

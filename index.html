@@ -30,6 +30,13 @@
 </div>
 
 <div class="wrap">
+<div class="toolbar no-print">
+  <span class="toolbar-label">見本を入れて動きを試す：</span>
+  <button type="button" class="btn btn-demo" id="load-sample">見本1 空席多め</button>
+  <button type="button" class="btn btn-demo" id="load-sample-full">見本2 ほぼ満席</button>
+  <button type="button" class="btn btn-demo" id="load-random">ランダム（よくある申し込み）</button>
+  <button type="button" class="btn btn-demo" id="load-random-hard">ランダム（人数ばらばら・ぎゅうぎゅう）</button>
+</div>
 <div class="layout">
 
   <!-- ================= 入力側 ================= -->
@@ -119,8 +126,6 @@
         <button type="button" class="btn" id="save-file">保存ファイルを作る</button>
         <button type="button" class="btn" id="load-file-btn">保存ファイルを読み込む</button>
         <input type="file" id="load-file" accept=".json,application/json" style="display:none">
-        <button type="button" class="btn" id="load-sample">見本を入れる（空席多め）</button>
-        <button type="button" class="btn" id="load-sample-full">見本を入れる（ほぼ満席）</button>
       </div>
     </section>
 
@@ -175,6 +180,7 @@
 </footer>
 
 <script src="js/seat.js"></script>
+<script src="js/gen.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
